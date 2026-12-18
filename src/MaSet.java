@@ -133,6 +133,49 @@ public class MaSet<E> implements Set<E> {
         return changed;
     }
 
-    @Override public Object[] toArray() { return null; }
-    @Override public <T> T[] toArray(T[] a) { return null; }
+    /*
+     * input: none
+     * output: an array containing all elements in this set
+     * side effect: none
+     */
+    @Override public Object[] toArray() { return map.keySet().toArray(); }
+
+    /*
+     * input: an array a into which the elements of this set are to be stored
+     * output: an array containing all elements in this set
+     * side effect: if a is large enough, elements are stored in a (and a[size()] is set to null if a.length > size())
+     */
+    @Override public <T> T[] toArray(T[] a) { return map.keySet().toArray(a); }
+
+    /*
+     * input: any object o
+     * output: true if o is a Set of the same size containing all elements of this set, false otherwise
+     * side effect: none
+     */
+    @Override public boolean equals(Object o){
+        if(this == o) return true;
+        if(!(o instanceof Set<?> that)) return false;
+        return size() == that.size() && containsAll(that);
+    }
+
+    /*
+     * input: none
+     * output: the hash code value for this set (sum of hash codes of its elements)
+     * side effect: none
+     */
+    @Override public int hashCode(){
+        int h = 0;
+        for( E x : this){
+            h += java.util.Objects.hashCode(x);
+        }return h;
+    }
+
+    /*
+     * input: none
+     * output: a string representation of this set
+     * side effect: none
+     */
+    @Override public String toString() {
+        return map.keySet().toString();
+    }
 }
